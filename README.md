@@ -1,6 +1,5 @@
 <!-- ═══════════════════════ HEADER ═══════════════════════ -->
 <div align="center">
-  <img src="assets/banner.png" width="100%" alt="Anime-style developer with hands over their face in front of a wall of glowing red code"/>
   <h1>Ashutosh Sahu</h1>
   <p><b>AI Engineer · GenAI Engineer · Forward Deployed Engineer</b></p>
   <img src="assets/typing.svg" width="700" alt="LLM, RAG and agentic AI systems in Python and Kotlin; multi-LLM routing, hybrid search, live evals; safe AI: injection defense and PII redaction; from client problem to shipped product"/>

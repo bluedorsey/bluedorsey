@@ -140,7 +140,9 @@ NAME = r"""
 # (tag, label, message) lines typed out in the animated terminal.
 MESSAGES = [
     ("[ OK ]", "status", "open to work"),
-    ("[ OK ]", "roles", "AI Eng / GenAI Eng / FDE"),
+    ("[ OK ]", "role 1", "AI Engineer"),
+    ("[ OK ]", "role 2", "GenAI Engineer"),
+    ("[ OK ]", "role 3", "Forward Deployed Engineer"),
     ("[ OK ]", "now", "AI assistant @ NIT Raipur"),
     ("[ OK ]", "building", "Pragya, multi-tenant RAG"),
     ("[ OK ]", "shipped", "7+ paid client projects"),
@@ -181,12 +183,12 @@ def terminal():
     appear("bar", 3.3, "type")
     body += mono(430, 162, "$ ./boot.sh [####################] 100%", 11, 16, SOFT, "bar")
     for i, (tag, label, message) in enumerate(MESSAGES):
-        y, hot = 200 + i * 29, tag != "[ OK ]"
-        appear(f"m{i}", 4.3 + i * .95, "type")
+        y, hot = 196 + i * 23, tag != "[ OK ]"
+        appear(f"m{i}", 4.3 + i * .8, "type")
         body += (f'<g class="m{i}">' + mono(430, y, tag, 9, 15, RED if hot else SOFT, "blink" if hot else "")
                  + mono(494, y, label.ljust(9) + ":", 9, 15, SOFT)
                  + mono(594, y, message, 9.6, 15, TEXT, "", 'font-weight="700"') + "</g>")
-    end = 4.3 + len(MESSAGES) * .95
+    end = 4.3 + len(MESSAGES) * .8
     appear("end", end)
     body += (f'<g class="end">' + mono(430, 388, "$", 9, 15, RED)
              + f'<rect class="blink" x="448" y="374" width="10" height="18" fill="{RED}"/></g>')
