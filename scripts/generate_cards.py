@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the README's red-terminal SVGs into assets/.
 
-  generate_cards.py --static       typing line, footer and placeholder cards
+  generate_cards.py --static       typing line, terminal, footer and placeholder cards
   generate_cards.py                live stats + language cards (needs GITHUB_TOKEN)
 """
 import json
@@ -130,6 +130,86 @@ def footer():
     return svg(1000, 120, "return to_be_continued;", body)
 
 
+NAME = r"""
+   _   ___ _  _ _   _ _____ ___  ___ _  _
+  /_\ / __| || | | | |_   _/ _ \/ __| || |
+ / _ \\__ \ __ | |_| | | || (_) \__ \ __ |
+/_/ \_\___/_||_|\___/  |_| \___/|___/_||_|
+""".strip("\n").split("\n")
+
+# (tag, label, message) lines typed out in the animated terminal.
+MESSAGES = [
+    ("[ OK ]", "status", "open to internships"),
+    ("[ OK ]", "roles", "SWE / AI / ML / GenAI"),
+    ("[ OK ]", "building", "on-device RAG assistant"),
+    ("[ OK ]", "learning", "multimodal RAG, vector DBs"),
+    ("[ OK ]", "collab", "GenAI, Android, applied ML"),
+    ("[ !! ]", "email me", "sahuashutosh563@gmail.com"),
+]
+
+
+def terminal():
+    """Looping boot sequence: ASCII portrait on the left, messages on the right."""
+    loop, css, body = 16, "", ""
+
+    def mono(x, y, line, adv, size, fill, cls="", extra=""):
+        # No-break spaces survive whitespace collapsing; textLength pins the
+        # column width so the art stays aligned in any fallback font.
+        return (f'<text x="{x}" y="{y}" {FONT} font-size="{size}" fill="{fill}" class="{cls}" {extra} '
+                f'textLength="{len(line) * adv:.1f}">{escape(line).replace(" ", chr(160))}</text>')
+
+    def appear(name, start, rule="opacity"):
+        # Visible by default, so reduced-motion viewers get the finished frame.
+        nonlocal css
+        a = 100 * start / loop
+        if rule == "opacity":
+            css += (f"@keyframes {name}{{0%,{a:.2f}%{{opacity:0}}{a + .02:.2f}%,96%{{opacity:1}}100%{{opacity:0}}}}"
+                    f".{name}{{animation:{name} {loop}s linear infinite}}")
+        else:
+            css += (f"@keyframes {name}{{0%,{a:.2f}%{{clip-path:inset(0 100% 0 0);animation-timing-function:steps(28)}}"
+                    f"{a + 5:.2f}%,96%{{clip-path:inset(0 0 0 0);opacity:1}}100%{{clip-path:inset(0 0 0 0);opacity:0}}}}"
+                    f".{name}{{animation:{name} {loop}s infinite}}")
+
+    art = (ASSETS / "ascii.txt").read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(art):
+        appear(f"a{i}", .2 + i * .07)
+        body += mono(24, 62 + i * 11, line.ljust(62), 6, 10, "url(#art)", f"a{i}", 'font-weight="800"')
+    for i, line in enumerate(NAME):
+        appear(f"n{i}", 2.6 + i * .12)
+        body += mono(430, 72 + i * 17, line, 10, 16, RED, f"n{i}", 'font-weight="700"')
+
+    appear("bar", 3.3, "type")
+    body += mono(430, 162, "$ ./boot.sh [####################] 100%", 11, 16, SOFT, "bar")
+    for i, (tag, label, message) in enumerate(MESSAGES):
+        y, hot = 200 + i * 29, tag != "[ OK ]"
+        appear(f"m{i}", 4.3 + i * .95, "type")
+        body += (f'<g class="m{i}">' + mono(430, y, tag, 9, 15, RED if hot else SOFT, "blink" if hot else "")
+                 + mono(494, y, label.ljust(9) + ":", 9, 15, SOFT)
+                 + mono(594, y, message, 9.6, 15, TEXT, "", 'font-weight="700"') + "</g>")
+    end = 4.3 + len(MESSAGES) * .95
+    appear("end", end)
+    body += (f'<g class="end">' + mono(430, 388, "$", 9, 15, RED)
+             + f'<rect class="blink" x="448" y="374" width="10" height="18" fill="{RED}"/></g>')
+
+    css += ("text{font-variant-ligatures:none}@keyframes blink{50%{opacity:.15}}.blink{animation:blink 1s steps(1) infinite}"
+            "@keyframes scan{to{transform:translateY(400px)}}.scan{animation:scan 5s linear infinite}"
+            "@keyframes glitch{0%,91%,100%{transform:none}92%{transform:translate(-5px,1px)}"
+            "94%{transform:translate(6px,-1px)}96%{transform:translate(-2px,0)}}.glitch{animation:glitch 4s steps(1) infinite}"
+            "@media (prefers-reduced-motion:reduce){*{animation:none!important}.scan{display:none}}")
+    label = "Terminal: " + "; ".join(f"{k}: {v}" for _, k, v in MESSAGES)
+    return svg(880, 430, label, (
+        f"<style>{css}</style>"
+        f'<defs><linearGradient id="art" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="410">'
+        f'<stop stop-color="{SOFT}"/><stop offset="1" stop-color="{RED}"/></linearGradient>'
+        f'<clipPath id="win"><rect x="1" y="1" width="878" height="428" rx="10"/></clipPath></defs>'
+        f'<rect x="1" y="1" width="878" height="428" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>'
+        f'<path d="M1 34H879" stroke="{EDGE}"/>'
+        + "".join(f'<circle cx="{22 + i * 20}" cy="18" r="6" fill="{c}"/>' for i, c in enumerate([RED, "#C4162C", EDGE]))
+        + text(440, 23, "ashutosh@worldline: ~", SOFT, 13, 'text-anchor="middle"')
+        + f'<g clip-path="url(#win)"><g class="glitch">{body}</g>'
+          f'<rect class="scan" y="34" width="880" height="3" fill="{RED}" opacity=".25"/></g>'))
+
+
 def snake_placeholder():
     cells = "".join(f'<rect x="{10 + c * 16}" y="{10 + r * 16}" width="12" height="12" rx="2" fill="#2A0810"/>'
                     for c in range(53) for r in range(7))
@@ -167,7 +247,8 @@ def live_cards(user):
 
 def main():
     if "--static" in sys.argv:
-        out = {"typing.svg": typing(), "footer.svg": footer(), "snake.svg": snake_placeholder(),
+        out = {"typing.svg": typing(), "footer.svg": footer(), "terminal.svg": terminal(),
+               "snake.svg": snake_placeholder(),
                "stats.svg": pending_card("github_stats()"), "languages.svg": pending_card("top_languages()")}
     else:
         out = live_cards(fetch())

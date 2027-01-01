@@ -21,6 +21,13 @@
 
 <br/>
 
+<!-- ═══════════════════════ TERMINAL ═══════════════════════ -->
+<div align="center">
+  <img src="assets/terminal.svg" width="100%" alt="Animated ASCII terminal. Status: open to internships. Roles: SWE, AI, ML, GenAI. Building: on-device RAG assistant. Learning: multimodal RAG and vector databases. Collab: GenAI, Android, applied ML. Email: sahuashutosh563@gmail.com"/>
+</div>
+
+<br/>
+
 <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
 ## 🔴 &nbsp;`about_me()`
 
@@ -128,7 +135,7 @@ class Ashutosh : Developer, AIEngineer {
 <img src="https://img.shields.io/badge/GitHub-7A0C1E?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
 <img src="https://img.shields.io/badge/Android_Studio-A30D20?style=flat-square&logo=androidstudio&logoColor=white" alt="Android Studio"/>
 <img src="https://img.shields.io/badge/ObjectBox-C4162C?style=flat-square" alt="ObjectBox"/>
-<img src="https://img.shields.io/badge/Pinecone-7A0C1E?style=flat-square&logo=pinecone&logoColor=white" alt="Pinecone"/>
+<img src="https://img.shields.io/badge/Pinecone-7A0C1E?style=flat-square" alt="Pinecone"/>
 <img src="https://img.shields.io/badge/Docker-A30D20?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
 <img src="https://img.shields.io/badge/Claude_Code-C4162C?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code"/>
 
