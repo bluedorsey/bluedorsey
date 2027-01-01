@@ -88,8 +88,8 @@ def pending_card(title):
 
 
 def typing():
-    lines = ["Building on-device AI with Kotlin + Compose", "RAG pipelines, LLMs and vector search",
-             "TensorFlow Lite -> straight to your pocket", "Always shipping, always learning"]
+    lines = ["LLM, RAG and agentic AI in Python + Kotlin", "Multi-LLM routing, hybrid search, live evals",
+             "Safe AI: injection defense + PII redaction", "From client problem to shipped product"]
     size, adv, step = 20, 12.05, 4
     total, body = step * len(lines), ""
     for i, line in enumerate(lines):
@@ -139,11 +139,11 @@ NAME = r"""
 
 # (tag, label, message) lines typed out in the animated terminal.
 MESSAGES = [
-    ("[ OK ]", "status", "open to internships"),
-    ("[ OK ]", "roles", "SWE / AI / ML / GenAI"),
-    ("[ OK ]", "building", "on-device RAG assistant"),
-    ("[ OK ]", "learning", "multimodal RAG, vector DBs"),
-    ("[ OK ]", "collab", "GenAI, Android, applied ML"),
+    ("[ OK ]", "status", "open to work"),
+    ("[ OK ]", "roles", "AI Eng / GenAI Eng / FDE"),
+    ("[ OK ]", "now", "AI assistant @ NIT Raipur"),
+    ("[ OK ]", "building", "Pragya, multi-tenant RAG"),
+    ("[ OK ]", "shipped", "7+ paid client projects"),
     ("[ !! ]", "email me", "sahuashutosh563@gmail.com"),
 ]
 
